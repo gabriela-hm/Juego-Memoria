@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Juego de memoria educativo: explora cinco mundos y supera sus desafíos.">
+    <title>Juego de Memoria | Aventuras por mundos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- PANTALLA PRINCIPAL: MAPA DE LOS CINCO MUNDOS -->
+    <section id="pantallaMapa" class="pantalla pantalla-mapa">
+        <header class="encabezado-mapa">
+            <div>
+                <p class="sobre-titulo">Una aventura para tu memoria</p>
+                <h1>Explora los cinco mundos</h1>
+                <p class="instruccion-mapa">Selecciona una isla para descubrir sus desafíos.</p>
+            </div>
+        </header>
+
+        <div id="escenario" class="escenario-mundos" aria-label="Mapa interactivo de los cinco mundos">
+            <img class="capa-mapa flota" src="assets/mapa/caminos.svg" alt="Caminos que conectan las islas">
+
+            <img class="isla flota" src="assets/mapa/isla-ciencia.svg" alt="Isla de Ciencia" style="left: -2.1%; top: 32.3%;">
+            <img class="isla flota" src="assets/mapa/isla-geografia.svg" alt="Isla de Geografía" style="left: 17.597%; top: 15.6%;">
+            <img class="isla flota" src="assets/mapa/isla-historia.svg" alt="Isla de Historia" style="left: 37.294%; top: 33.7%;">
+            <img class="isla flota" src="assets/mapa/isla-arte.svg" alt="Isla de Arte" style="left: 56.991%; top: 17%;">
+            <img class="isla flota" src="assets/mapa/isla-naturaleza.svg" alt="Isla de Naturaleza" style="left: 76.688%; top: 32.3%;">
+
+            <button class="boton-mundo flota" type="button" data-mundo="Ciencia" aria-label="Entrar al mundo de Ciencia" style="left: 5.02%; top: 71.03%; animation-delay: 0s;"></button>
+            <button class="boton-mundo flota" type="button" data-mundo="Geografía" aria-label="Entrar al mundo de Geografía" style="left: 24.717%; top: 54.33%; animation-delay: .8s;"></button>
+            <button class="boton-mundo flota" type="button" data-mundo="Historia" aria-label="Entrar al mundo de Historia" style="left: 44.414%; top: 72.43%; animation-delay: 1.6s;"></button>
+            <button class="boton-mundo flota" type="button" data-mundo="Arte" aria-label="Entrar al mundo de Arte" style="left: 64.111%; top: 55.73%; animation-delay: 2.4s;"></button>
+            <button class="boton-mundo flota" type="button" data-mundo="Naturaleza" aria-label="Entrar al mundo de Naturaleza" style="left: 83.808%; top: 71.03%; animation-delay: 3.2s;"></button>
+        </div>
+
+        <div class="acciones-mapa">
+            <p>Elige tu próximo destino</p>
+            <button id="btnProbarJuego" class="btn-secundario" type="button">Probar el juego de memoria actual</button>
+        </div>
+    </section>
+
+    <!-- PANTALLA TEMPORAL DE TEMÁTICA: EN EL SIGUIENTE PASO DISEÑAREMOS CIENCIA -->
+    <section id="pantallaMundo" class="pantalla pantalla-mundo" hidden>
+        <button id="btnVolverMapa" class="btn-volver" type="button">← Volver al mapa</button>
+        <div class="contenido-mundo">
+            <p class="sobre-titulo">Has llegado a un nuevo destino</p>
+            <h1 id="tituloMundo">Mundo de Ciencia</h1>
+            <p id="descripcionMundo">Aquí comenzará la aventura de esta temática.</p>
+            <div class="aviso-proximamente">
+                <span class="icono-brujula" aria-hidden="true">✦</span>
+                <h2>Estamos preparando este mundo</h2>
+                <p>En el siguiente paso diseñaremos sus niveles y la experiencia que aparecerá al entrar.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- JUEGO DE MEMORIA EXISTENTE: SE CONSERVA SU TABLERO Y SUS CONTADORES -->
+    <main id="pantallaJuego" class="pantalla pantalla-juego" hidden>
+        <button id="btnVolverDesdeJuego" class="btn-volver" type="button">← Volver al mapa</button>
+        <section class="section1">
+            <h1>Juego de Memoria</h1>
+            <table aria-label="Tablero del juego de memoria">
+                <tr>
+                    <td><button id="0" type="button" onclick="uncover(0)" aria-label="Carta 1"></button></td>
+                    <td><button id="1" type="button" onclick="uncover(1)" aria-label="Carta 2"></button></td>
+                    <td><button id="2" type="button" onclick="uncover(2)" aria-label="Carta 3"></button></td>
+                    <td><button id="3" type="button" onclick="uncover(3)" aria-label="Carta 4"></button></td>
+                </tr>
+                <tr>
+                    <td><button id="4" type="button" onclick="uncover(4)" aria-label="Carta 5"></button></td>
+                    <td><button id="5" type="button" onclick="uncover(5)" aria-label="Carta 6"></button></td>
+                    <td><button id="6" type="button" onclick="uncover(6)" aria-label="Carta 7"></button></td>
+                    <td><button id="7" type="button" onclick="uncover(7)" aria-label="Carta 8"></button></td>
+                </tr>
+                <tr>
+                    <td><button id="8" type="button" onclick="uncover(8)" aria-label="Carta 9"></button></td>
+                    <td><button id="9" type="button" onclick="uncover(9)" aria-label="Carta 10"></button></td>
+                    <td><button id="10" type="button" onclick="uncover(10)" aria-label="Carta 11"></button></td>
+                    <td><button id="11" type="button" onclick="uncover(11)" aria-label="Carta 12"></button></td>
+                </tr>
+                <tr>
+                    <td><button id="12" type="button" onclick="uncover(12)" aria-label="Carta 13"></button></td>
+                    <td><button id="13" type="button" onclick="uncover(13)" aria-label="Carta 14"></button></td>
+                    <td><button id="14" type="button" onclick="uncover(14)" aria-label="Carta 15"></button></td>
+                    <td><button id="15" type="button" onclick="uncover(15)" aria-label="Carta 16"></button></td>
+                </tr>
+            </table>
+        </section>
+        <section class="section2">
+            <h2 id="hit" class="statistics">Aciertos: 0</h2>
+            <h2 id="t-left" class="statistics">Tiempo: 30 segundos</h2>
+            <h2 id="move" class="statistics">Movimientos: 0</h2>
+        </section>
+    </main>
+
+    
+
+    <script src="main.js"></script>
+</body>
+</html>

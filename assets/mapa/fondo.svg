@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360">
+<defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ec3f4"/><stop offset=".7" stop-color="#cfe6fb"/><stop offset="1" stop-color="#ffe9cc"/></linearGradient></defs>
+<style>
+@keyframes mover { 0%,100%{transform:translateX(0)} 50%{transform:translateX(14px)} }
+#nubes { animation: mover 12s ease-in-out infinite; }
+#mar-de-nubes { animation: mover 18s ease-in-out infinite; }
+</style>
+<rect width="680" height="360" fill="url(#cielo)"/>
+<g id="sol"><circle cx="620" cy="42" r="30" fill="#fff4b8" opacity=".5"/><circle cx="620" cy="42" r="18" fill="#fff0a0"/></g>
+<g id="nubes" fill="#fff" opacity=".8"><ellipse cx="80" cy="40" rx="34" ry="9"/><ellipse cx="102" cy="33" rx="22" ry="9"/><ellipse cx="420" cy="28" rx="40" ry="9"/><ellipse cx="445" cy="22" rx="24" ry="8"/><ellipse cx="270" cy="60" rx="26" ry="7"/></g>
+<g id="rocas-lejanas" fill="#9fb4d6" opacity=".7"><ellipse cx="170" cy="86" rx="14" ry="7"/><ellipse cx="560" cy="92" rx="12" ry="6"/><ellipse cx="400" cy="100" rx="10" ry="5"/><polygon points="164,92 176,92 170,104"/><polygon points="554,97 566,97 560,107"/></g>
+<g id="mar-de-nubes"><g fill="#fff"><ellipse cx="60" cy="335" rx="70" ry="22"/><ellipse cx="130" cy="342" rx="60" ry="20"/><ellipse cx="260" cy="345" rx="80" ry="20"/><ellipse cx="400" cy="340" rx="70" ry="22"/><ellipse cx="530" cy="346" rx="80" ry="20"/><ellipse cx="650" cy="338" rx="60" ry="22"/></g><g fill="#eaf3ff"><ellipse cx="200" cy="352" rx="70" ry="14"/><ellipse cx="340" cy="354" rx="60" ry="12"/><ellipse cx="470" cy="354" rx="60" ry="12"/></g></g>
+<g id="brillos" fill="#fff8c0"><circle cx="30" cy="120" r="2"/><circle cx="320" cy="110" r="2"/><circle cx="640" cy="130" r="2"/><circle cx="150" cy="60" r="2"/><circle cx="500" cy="60" r="2"/></g>
+</svg>

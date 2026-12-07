@@ -1,0 +1,392 @@
+:root {
+    --color-texto: #34445b;
+    --color-acento: #7456a6;
+    --color-acento-oscuro: #584080;
+    --color-panel: rgba(255, 255, 255, 0.78);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    color: var(--color-texto);
+    background-color: #7ec0ee;
+}
+
+body::before {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    background: url("assets/mapa/fondo.svg") center / cover no-repeat;
+    content: "";
+    pointer-events: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.pantalla {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* MAPA PRINCIPAL */
+.pantalla-mapa {
+    height: 100vh;
+    min-height: 100vh;
+    padding: 14px 16px 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.encabezado-mapa {
+    text-align: center;
+    margin: 0 auto 2px;
+}
+
+
+
+.sobre-titulo {
+    margin: 0 0 5px;
+    color: #795d9f;
+    font-size: .82rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.encabezado-mapa h1,
+.contenido-mundo h1 {
+    margin: 0;
+    color: #3e4b68;
+    font-size: clamp(1.65rem, 3vw, 2.5rem);
+    text-shadow: 0 2px 0 rgba(255, 255, 255, .65);
+}
+
+.instruccion-mapa {
+    margin: 6px 0 0;
+    color: #536985;
+}
+
+.escenario-mundos {
+    position: relative;
+    width: min(85%, 1220px);
+    aspect-ratio: 680 / 295;
+    margin: 0 auto;
+    transform: translateY(-32px); /* Sube los mundos hacia arriba */
+    overflow: visible;
+    isolation: isolate;
+}
+
+.escenario-mundos img {
+    position: absolute;
+    display: block;
+    height: auto;
+    user-select: none;
+    pointer-events: none;
+}
+
+.capa-mapa {
+    inset: 0;
+    z-index: 4;
+    width: 100%;
+    height: 100% !important;
+}
+
+.isla {
+    width: 21%;
+    z-index: 2;
+}
+
+.boton-mundo {
+    position: absolute;
+    z-index: 5;
+    width: 6.76%;
+    aspect-ratio: 68 / 32;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: url("assets/mapa/boton-nivel.svg") center / 100% 100% no-repeat;
+    cursor: pointer;
+    transform-origin: center;
+    transition: filter .2s ease, scale .2s ease;
+}
+
+.boton-mundo:hover,
+.boton-mundo:focus-visible {
+    scale: 1.22;
+    filter: drop-shadow(0 0 8px #fff7b0);
+    outline: none;
+}
+
+.boton-mundo:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 5px;
+}
+
+.flota {
+    animation: flotar 4s ease-in-out infinite;
+}
+
+@keyframes flotar {
+
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -6px;
+    }
+}
+
+.acciones-mapa {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 2px auto 4px;
+    position: relative;
+    z-index: 6;
+}
+
+.acciones-mapa p {
+    margin: 0;
+    font-weight: 700;
+    color: #526985;
+}
+
+.btn-secundario,
+.btn-volver {
+    border: 0;
+    border-radius: 999px;
+    padding: 11px 18px;
+    color: white;
+    background: var(--color-acento);
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--color-acento-oscuro);
+    transition: transform .18s ease, background .18s ease;
+}
+
+.btn-secundario:hover,
+.btn-volver:hover {
+    background: var(--color-acento-oscuro);
+    transform: translateY(-2px);
+}
+
+/* PANTALLA TEMPORAL AL SELECCIONAR UN MUNDO */
+.pantalla-mundo {
+    padding: 24px;
+    background: linear-gradient(160deg, #d8efff, #fff4df);
+}
+
+.btn-volver {
+    display: inline-block;
+}
+
+.contenido-mundo {
+    width: min(720px, 100%);
+    margin: 7vh auto 0;
+    text-align: center;
+}
+
+.contenido-mundo>p:not(.sobre-titulo) {
+    color: #62738a;
+}
+
+.aviso-proximamente {
+    margin: 36px auto 0;
+    padding: 32px 24px;
+    max-width: 540px;
+    border: 2px solid rgba(255, 255, 255, .9);
+    border-radius: 24px;
+    background: var(--color-panel);
+    box-shadow: 0 14px 35px rgba(73, 105, 145, .12);
+}
+
+.icono-brujula {
+    display: inline-grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #fff0b5;
+    color: #b17b28;
+    font-size: 2rem;
+}
+
+.aviso-proximamente h2 {
+    margin: 14px 0 8px;
+}
+
+.aviso-proximamente p {
+    margin: 0;
+    line-height: 1.5;
+    color: #62738a;
+}
+
+/* JUEGO DE MEMORIA EXISTENTE */
+.pantalla-juego {
+    width: min(980px, 100%);
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 24px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+}
+
+.pantalla-juego .btn-volver {
+    flex-basis: 100%;
+    width: fit-content;
+    margin-bottom: 8px;
+}
+
+.section1 {
+    padding: 0 10px 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .35);
+}
+
+.section1 h1 {
+    text-align: center;
+}
+
+.section1 table {
+    border-spacing: 5px;
+}
+
+.pantalla-juego table button {
+    display: grid;
+    place-items: center;
+    width: clamp(58px, 9vw, 100px);
+    height: clamp(58px, 9vw, 100px);
+    padding: 0;
+    border: 2px solid rgba(255, 255, 255, .8);
+    border-radius: 9px;
+    background: #8c78b5;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.pantalla-juego table button:disabled {
+    cursor: default;
+}
+
+.pantalla-juego table button img {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+}
+
+.section2 {
+    width: 230px;
+    min-height: 350px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .55);
+}
+
+.statistics {
+    display: flex;
+    align-items: center;
+    min-height: 86px;
+    padding: 10px 14px;
+    border: 1px solid white;
+    border-radius: 9px;
+    font-size: 1.1rem;
+}
+
+.pie-pagina {
+    padding: 8px 12px 18px;
+    text-align: center;
+    color: #64758a;
+}
+
+.pie-pagina p {
+    margin: 0;
+}
+
+@media (max-width: 700px) {
+    .pantalla-mapa {
+        padding: 18px 0 14px;
+    }
+
+    .encabezado-mapa {
+        margin-bottom: 4px;
+    }
+
+    .instruccion-mapa {
+        font-size: .9rem;
+    }
+
+    .escenario-mundos {
+        width: 100%;
+    }
+
+    .acciones-mapa {
+        gap: 10px;
+    }
+
+    .acciones-mapa p {
+        flex-basis: 100%;
+        text-align: center;
+        font-size: .9rem;
+    }
+
+    .btn-secundario {
+        padding: 9px 14px;
+        font-size: .88rem;
+    }
+
+    .pantalla-juego {
+        align-content: flex-start;
+        padding-top: 16px;
+    }
+
+    .section2 {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+        min-height: auto;
+        padding: 10px;
+    }
+
+    .statistics {
+        flex: 1 1 130px;
+        min-height: 58px;
+        margin: 0;
+        font-size: .95rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}

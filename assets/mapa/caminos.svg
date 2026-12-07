@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" preserveAspectRatio="none">
+<g fill="none" stroke-linecap="round">
+<g id="piedras-1"><path d="M114.24 255.69 C125.24 255.69 124.24 203.57 133.94 195.57" stroke="#7fe8ff" stroke-width="16" opacity=".3"/><path d="M114.24 255.69 C125.24 255.69 124.24 203.57 133.94 195.57" stroke="#e6fbff" stroke-width="9" stroke-dasharray="6 9"/></g>
+<g id="puente-2"><path d="M248.18 195.57 C259.18 199.57 255.18 250.73 267.88 260.73" stroke="#5a3d22" stroke-width="15"/><path d="M248.18 195.57 C259.18 199.57 255.18 250.73 267.88 260.73" stroke="#c99a5e" stroke-width="11" stroke-linecap="butt" stroke-dasharray="3 3"/><path d="M248.18 195.57 C259.18 189.57 255.18 244.73 267.88 260.73" stroke="#8b5a2b" stroke-width="2"/></g>
+<g id="piedras-3"><path d="M382.12 260.73 C393.12 256.73 392.12 204.61 401.82 200.61" stroke="#7fe8ff" stroke-width="16" opacity=".3"/><path d="M382.12 260.73 C393.12 256.73 392.12 204.61 401.82 200.61" stroke="#e6fbff" stroke-width="9" stroke-dasharray="6 9"/></g>
+<g id="puente-4"><path d="M516.06 200.61 C527.06 204.61 523.06 245.73 535.76 255.69" stroke="#5a3d22" stroke-width="15"/><path d="M516.06 200.61 C527.06 204.61 523.06 245.73 535.76 255.69" stroke="#c99a5e" stroke-width="11" stroke-linecap="butt" stroke-dasharray="3 3"/><path d="M516.06 200.61 C527.06 194.61 523.06 239.73 535.76 255.69" stroke="#8b5a2b" stroke-width="2"/></g>
+</g></svg>
