@@ -2,16 +2,22 @@
 const pantallaMapa = document.getElementById('pantallaMapa');
 const pantallaMundo = document.getElementById('pantallaMundo');
 const pantallaJuego = document.getElementById('pantallaJuego');
+const pantallaCiencia = document.getElementById('pantallaCiencia');
 const tituloMundo = document.getElementById('tituloMundo');
 const descripcionMundo = document.getElementById('descripcionMundo');
 
 function mostrarPantalla(pantallaActiva) {
     pantallaMapa.hidden = pantallaActiva !== pantallaMapa;
     pantallaMundo.hidden = pantallaActiva !== pantallaMundo;
+    pantallaCiencia.hidden = pantallaActiva !== pantallaCiencia;
     pantallaJuego.hidden = pantallaActiva !== pantallaJuego;
 }
 
 function entrarMundo(nombre) {
+    if(nombre === 'Ciencia'){
+        mostrarPantalla(pantallaCiencia);
+        return;
+    }
     tituloMundo.textContent = `Mundo de ${nombre}`;
     descripcionMundo.textContent = `Has seleccionado la temática ${nombre}.`;
     mostrarPantalla(pantallaMundo);
@@ -22,6 +28,10 @@ document.querySelectorAll('.boton-mundo').forEach((boton) => {
 });
 
 document.getElementById('btnVolverMapa').addEventListener('click', () => {
+    mostrarPantalla(pantallaMapa);
+});
+
+document.getElementById('btnVolverMapaCiencia').addEventListener('click', () =>{
     mostrarPantalla(pantallaMapa);
 });
 
