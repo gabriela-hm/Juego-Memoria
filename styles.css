@@ -53,11 +53,11 @@ body::before {
 }
 
 .encabezado-mapa {
-    text-align: center;
-    margin: 0 auto 2px;
+    position: relative;
+    width: 100%;
+    text-align: left;
+    margin: 0 0 2px;
 }
-
-
 
 .sobre-titulo {
     margin: 0 0 5px;
@@ -76,6 +76,30 @@ body::before {
     text-shadow: 0 2px 0 rgba(255, 255, 255, .65);
 }
 
+.encabezado-mapa > div {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 100%;
+    text-align: center;
+    transform: translateX(-50%);
+}
+
+.encabezado-mapa .logo {
+    width: fit-content;
+    margin: 0;
+    text-align: left;
+    font-family: 'Fredoka', 'Trebuchet MS', sans-serif;
+    font-size: clamp(28px, 5vw, 60px);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    color: #ffffff;
+    -webkit-text-stroke: clamp(3px, 0.5vw, 6px) #5b4a9a;
+    paint-order: stroke fill;
+    text-shadow: 0 4px 0 rgba(214, 199, 251, 0.35);
+}
+
 .instruccion-mapa {
     margin: 6px 0 0;
     color: #536985;
@@ -86,7 +110,7 @@ body::before {
     width: min(85%, 1220px);
     aspect-ratio: 680 / 295;
     margin: 0 auto;
-    transform: translateY(-32px); /* Sube los mundos hacia arriba */
+    transform: translateY(-48px); /* Sube los mundos hacia arriba */
     overflow: visible;
     isolation: isolate;
 }
@@ -162,6 +186,7 @@ body::before {
     margin: 2px auto 4px;
     position: relative;
     z-index: 6;
+    transform: translateY(-18px);
 }
 
 .acciones-mapa p {
@@ -389,4 +414,59 @@ body::before {
         animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
     }
+}
+
+/* ---------- Nombre de cada isla ---------- */
+
+.boton-mundo[data-mundo="Ciencia"]    { --color: #5b6fd6; }
+.boton-mundo[data-mundo="Geografía"]  { --color: #2fa58a; }
+.boton-mundo[data-mundo="Historia"]   { --color: #a8884f; }
+.boton-mundo[data-mundo="Arte"]       { --color: #d9559a; }
+.boton-mundo[data-mundo="Naturaleza"] { --color: #4aa95a; }
+
+/* El cartelito toma el texto de data-mundo */
+.boton-mundo::after {
+    content: attr(data-mundo);
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translateX(-50%);
+    margin-top: 0.4em;
+    padding: 0.25em 0.9em;
+    border-radius: 99px;
+    border-bottom: 0.2em solid var(--color);
+    background: rgba(255, 255, 255, 0.92);
+    color: #3a3358;
+    font-family: 'Fredoka', 'Trebuchet MS', sans-serif;
+    font-size: clamp(11px, 1.7vw, 18px);
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+}
+
+/* Al pasar el mouse, el cartelito se ilumina */
+.boton-mundo:hover::after,
+.boton-mundo:focus-visible::after {
+    background: #ffd34d;
+}
+
+/* ---------- Mundos bloqueados ---------- */
+
+.boton-mundo.bloqueado {
+    filter: grayscale(1);
+    opacity: 0.75;
+    cursor: not-allowed;
+}
+
+/* Candado sobre la plataforma */
+.boton-mundo.bloqueado::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 45%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
