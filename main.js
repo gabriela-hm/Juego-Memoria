@@ -33,7 +33,7 @@ document.getElementById('btnVolverDesdeJuego').addEventListener('click', () => {
     mostrarPantalla(pantallaMapa);
 });
 
-// LÓGICA ORIGINAL DEL JUEGO DE MEMORIA
+//JUEGO DE MEMORIA
 let cardmove = 0;
 let card1 = null;
 let card2 = null;
@@ -54,7 +54,7 @@ let clickAudio = new Audio('sounds/click.wav');
 let rigthAudio = new Audio('sounds/rigth.wav');
 let wrongAudio = new Audio('sounds/wrong.wav');
 
-// Generación y mezcla de las ocho parejas.
+
 let numbers = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8];
 numbers = numbers.sort(() => Math.random() - 0.5);
 
@@ -78,7 +78,7 @@ function blockCard() {
     }
 }
 
-// Función principal: conserva la mecánica original de selección de parejas.
+
 function uncover(id) {
     if (timer2 === 0 || hit === 8) return;
 
