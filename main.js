@@ -6,6 +6,66 @@ const pantallaCiencia = document.getElementById('pantallaCiencia');
 const tituloMundo = document.getElementById('tituloMundo');
 const descripcionMundo = document.getElementById('descripcionMundo');
 
+const nivelesCiencia = [
+    {numero: 1, estado: "disponible"},
+    {numero: 2, estado: "bloqueado"},
+    {numero: 3, estado: "bloqueado"},
+    {numero: 4, estado: "bloqueado"},
+    {numero: 5, estado: "bloqueado"},
+    {numero: 6, estado: "bloqueado"},
+    {numero: 7, estado: "bloqueado"},
+]
+
+//seleccionar botones niveles ciencia
+const botonesNivelesCiencia = document.querySelectorAll(".nivel-ciencia")
+
+function actualizarNivelesCiencia() {
+    botonesNivelesCiencia.forEach(boton => {
+        const numeroNivel = Number(boton.dataset.nivel);
+        const nivel = nivelesCiencia.find(nivel => nivel.numero === numeroNivel);
+
+        if (!nivel) return;
+
+        const imagen = boton.querySelector( "img");
+        const numero = boton.querySelector("span");
+
+        if(nivel.estado === "bloqueado") {
+            imagen.src = "./assets/ciencia/hex-bloqueado.svg"
+            boton.classList.add("nivel-bloqueado");
+            boton.classList.remove("nivel-disponible", "nivel-completado");
+            numero.style.display = "none";
+        }
+        if (nivel.estado === "disponible") {
+            imagen.src = "./assets/ciencia/hex-disponible.svg"
+            boton.classList.add("nivel-disponible");
+            boton.classList.remove ("nivel-bloqueado", "nivel-completado");
+            numero.style.display = "block";
+        }
+        if(nivel.estado === "completado") {
+            imagen.src = "./assets/ciencia/hex-completado.svg";
+            boton.classList.add("nivel-completado");
+            boton.classList.remove("nivel-bloqueado", "nivel-disponible");
+            numero.style.display = "block";
+        }
+    });
+}
+
+//eventos ciencia
+botonesNivelesCiencia.forEach(boton => {
+    boton.addEventListener("click", () => {
+        const numeroNivel = Number(boton.dataset.nivel);
+        const nivelEncontrado = nivelesCiencia.find(
+            elemento => elemento.numero === numeroNivel
+        );
+
+        if (!nivelEncontrado) return;
+        if (nivelEncontrado.estado === "bloqueado"){
+            return;
+        }
+
+        console.log(`has selecciona el nivel ${numeroNivel}`);
+    });
+});
 function mostrarPantalla(pantallaActiva) {
     pantallaMapa.hidden = pantallaActiva !== pantallaMapa;
     pantallaMundo.hidden = pantallaActiva !== pantallaMundo;
@@ -15,6 +75,7 @@ function mostrarPantalla(pantallaActiva) {
 
 function entrarMundo(nombre) {
     if(nombre === 'Ciencia'){
+        actualizarNivelesCiencia();
         mostrarPantalla(pantallaCiencia);
         return;
     }
